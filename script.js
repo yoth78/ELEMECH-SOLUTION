@@ -141,9 +141,9 @@ if (contactForm) {
 
         // Check if EmailJS is configured
         if (typeof emailjs === 'undefined' || 
-            EMAILJS_CONFIG.PUBLIC_KEY === 'YOUR_PUBLIC_KEY' ||
-            EMAILJS_CONFIG.SERVICE_ID === 'YOUR_SERVICE_ID' ||
-            EMAILJS_CONFIG.TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+            EMAILJS_CONFIG.PUBLIC_KEY === 'STGvH3KwQ60RCn5Pg' ||
+            EMAILJS_CONFIG.SERVICE_ID === 'service_eq84e5c' ||
+            EMAILJS_CONFIG.TEMPLATE_ID === 'template_oo7eodn') {
             
             // EmailJS not configured - show setup message
             alert('Email service is not configured yet. Please see EMAIL_SETUP_INSTRUCTIONS.md for setup.\n\nFor now, please contact us directly at: ' + EMAILJS_CONFIG.TO_EMAIL);
@@ -229,4 +229,5 @@ document.addEventListener('DOMContentLoaded', function () {
     setActiveNavLink();
     updateThemeIcon();
 });
+
 
