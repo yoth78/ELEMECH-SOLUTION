@@ -55,22 +55,36 @@ const mainNav = document.getElementById('mainNav');
 
 if (mobileMenuBtn && mainNav) {
     const toggleMenu = () => {
-        mainNav.classList.toggle('active');
-        mobileMenuBtn.innerHTML = mainNav.classList.contains('active')
-            ? '<i class="fas fa-times"></i>'
-            : '<i class="fas fa-bars"></i>';
+        const isActive = mainNav.classList.contains('active');
+        
+        if (isActive) {
+            // Close menu
+            mainNav.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            document.body.style.overflow = ''; // Restore scrolling
+        } else {
+            // Open menu
+            mainNav.classList.add('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            document.body.style.overflow = 'hidden'; // Prevent body scrolling
+        }
     };
 
     mobileMenuBtn.addEventListener('click', toggleMenu);
 }
 
 // Close mobile menu when clicking a link
-document.querySelectorAll('#mainNav a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-});
+if (mainNav) {
+    document.querySelectorAll('#mainNav a, #mainNav button').forEach(element => {
+        element.addEventListener('click', closeMenu);
+    });
+}
 
 function closeMenu() {
-    if (mainNav) mainNav.classList.remove('active');
+    if (mainNav) {
+        mainNav.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    }
     if (mobileMenuBtn) {
         mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
     }
@@ -85,23 +99,85 @@ window.addEventListener('resize', () => {
 
 
 // -------------------------------
-// Form Submission (Mobile Safe)
+// Form Submission with EmailJS
 // -------------------------------
+// CONFIGURATION REQUIRED:
+// 1. Replace 'YOUR_PUBLIC_KEY' with your EmailJS Public Key
+// 2. Replace 'YOUR_SERVICE_ID' with your EmailJS Service ID  
+// 3. Replace 'YOUR_TEMPLATE_ID' with your EmailJS Template ID
+// Get these from: https://dashboard.emailjs.com/
+// See EMAIL_SETUP_INSTRUCTIONS.md for detailed setup guide
+
+const EMAILJS_CONFIG = {
+    PUBLIC_KEY: 'YOUR_PUBLIC_KEY',
+    SERVICE_ID: 'YOUR_SERVICE_ID',
+    TEMPLATE_ID: 'YOUR_TEMPLATE_ID',
+    TO_EMAIL: 'Yosef.Luleseged@addispcb.com'
+};
+
+// Initialize EmailJS if configured
+if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+    emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+}
+
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
 
+        // Get form values
         const name = document.getElementById('name')?.value || '';
         const email = document.getElementById('email')?.value || '';
+        const phone = document.getElementById('phone')?.value || '';
+        const service = document.getElementById('service')?.value || 'Not specified';
         const message = document.getElementById('message')?.value || '';
 
-        alert(
-            `Thank you ${name}! Your message has been received. We will contact you at ${email} shortly.`
-        );
+        // Show loading state
+        const submitBtn = contactForm.querySelector('.submit-btn');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
 
-        contactForm.reset();
+        // Check if EmailJS is configured
+        if (typeof emailjs === 'undefined' || 
+            EMAILJS_CONFIG.PUBLIC_KEY === 'YOUR_PUBLIC_KEY' ||
+            EMAILJS_CONFIG.SERVICE_ID === 'YOUR_SERVICE_ID' ||
+            EMAILJS_CONFIG.TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+            
+            // EmailJS not configured - show setup message
+            alert('Email service is not configured yet. Please see EMAIL_SETUP_INSTRUCTIONS.md for setup.\n\nFor now, please contact us directly at: ' + EMAILJS_CONFIG.TO_EMAIL);
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+            return;
+        }
+
+        // EmailJS template parameters
+        const templateParams = {
+            to_email: EMAILJS_CONFIG.TO_EMAIL,
+            from_name: name,
+            from_email: email,
+            phone: phone || 'Not provided',
+            service_interest: service,
+            message: message,
+            reply_to: email
+        };
+
+        // Send email using EmailJS
+        emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+            .then(function(response) {
+                // Success
+                alert(`Thank you ${name}! Your message has been sent successfully to ${EMAILJS_CONFIG.TO_EMAIL}. We will contact you at ${email} shortly.`);
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }, function(error) {
+                // Error
+                console.error('EmailJS Error:', error);
+                alert('Sorry, there was an error sending your message. Please try again later or contact us directly at ' + EMAILJS_CONFIG.TO_EMAIL);
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            });
     });
 }
 
