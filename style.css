@@ -87,8 +87,8 @@ header {
 
 .logo-icon {
     color: var(--primary);
-    font-size: 2.5rem;
-    margin-right: 10px;
+    font-size: 3.5rem;
+    margin-right: 20px;
 }
 
 .logo-text {
@@ -817,4 +817,5 @@ footer {
 .logo:hover .logo-image {
     transform: scale(1.05);
 }
+
 
