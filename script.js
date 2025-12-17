@@ -110,10 +110,76 @@ window.addEventListener('resize', () => {
 
 const EMAILJS_CONFIG = {
     PUBLIC_KEY: 'STGvH3KwQ60RCn5Pg',
-    SERVICE_ID: 'service_kgm8tfb',
-    TEMPLATE_ID: 'template_1ik75la',
-    TO_EMAIL: 'yoseflulseged56@gmail.com'
+    SERVICE_ID: 'service_eq84e5c',
+    TEMPLATE_ID: 'template_oo7eodn',
+    TO_EMAIL: 'Yosef.Luleseged@addispcb.com'
 };
+
+// Initialize EmailJS if configured
+if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'STGvH3KwQ60RCn5Pg') {
+    emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+}
+
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Get form values
+        const name = document.getElementById('name')?.value || '';
+        const email = document.getElementById('email')?.value || '';
+        const phone = document.getElementById('phone')?.value || '';
+        const service = document.getElementById('service')?.value || 'Not specified';
+        const message = document.getElementById('message')?.value || '';
+
+        // Show loading state
+        const submitBtn = contactForm.querySelector('.submit-btn');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Check if EmailJS is configured
+        if (typeof emailjs === 'undefined' || 
+            EMAILJS_CONFIG.PUBLIC_KEY === 'STGvH3KwQ60RCn5Pg' ||
+            EMAILJS_CONFIG.SERVICE_ID === 'service_eq84e5c' ||
+            EMAILJS_CONFIG.TEMPLATE_ID === 'template_1ik75la') {
+            
+            // EmailJS not configured - show setup message
+            alert('Email service is not configured yet. Please see EMAIL_SETUP_INSTRUCTIONS.md for setup.\n\nFor now, please contact us directly at: ' + EMAILJS_CONFIG.TO_EMAIL);
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+            return;
+        }
+
+        // EmailJS template parameters
+        const templateParams = {
+            to_email: EMAILJS_CONFIG.TO_EMAIL,
+            from_name: name,
+            from_email: email,
+            phone: phone || 'Not provided',
+            service_interest: service,
+            message: message,
+            reply_to: email
+        };
+
+        // Send email using EmailJS
+        emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+            .then(function(response) {
+                // Success
+                alert(`Thank you ${name}! Your message has been sent successfully to ${EMAILJS_CONFIG.TO_EMAIL}. We will contact you at ${email} shortly.`);
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }, function(error) {
+                // Error
+                console.error('EmailJS Error:', error);
+                alert('Sorry, there was an error sending your message. Please try again later or contact us directly at ' + EMAILJS_CONFIG.TO_EMAIL);
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            });
+    });
+}
 
 
 // -------------------------------
