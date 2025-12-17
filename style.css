@@ -462,7 +462,7 @@ section {
 .contact-info h3 {
     font-size: 1.8rem;
     margin-bottom: 20px;
-    color: var(--text-color);
+    color: white;
 }
 
 .contact-details {
@@ -579,7 +579,7 @@ footer {
     left: 0;
     width: 50px;
     height: 3px;
-    background-color: var(--accent);
+    background-color: white;
 }
 
 .footer-links ul {
@@ -818,6 +818,7 @@ footer {
 .logo:hover .logo-image {
     transform: scale(1.05);
 }
+
 
 
 
