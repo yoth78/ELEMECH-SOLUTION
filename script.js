@@ -110,9 +110,9 @@ window.addEventListener('resize', () => {
 
 const EMAILJS_CONFIG = {
     PUBLIC_KEY: 'STGvH3KwQ60RCn5Pg',
-    SERVICE_ID: 'service_eq84e5c',
+    SERVICE_ID: 'service_kgm8tfb',
     TEMPLATE_ID: 'template_oo7eodn',
-    TO_EMAIL: 'Yosef.Luleseged@addispcb.com'
+    TO_EMAIL: 'yoseflulseged56@gmail.com'
 };
 
 
@@ -163,3 +163,4 @@ document.addEventListener('DOMContentLoaded', function () {
     setActiveNavLink();
     updateThemeIcon();
 });
+
