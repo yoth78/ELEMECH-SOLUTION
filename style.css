@@ -1,23 +1,24 @@
 /* style.css */
 :root {
-    --primary: #0066cc;
+     --primary: #0066cc;
     --secondary: #004d99;
     --accent: #00a8e8;
     --dark: #1a1a2e;
     --light: #f8f9fa;
-    --gray: #6c757d;
+    --gray: #d1dae1;
     --success: #28a745;
     --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     --transition: all 0.3s ease;
     
     /* Light mode colors */
     --bg-color: #f9f9f9;
-    --text-color: #333;
+    --text-color: #121010;
     --card-bg: #ffffff;
     --header-bg: #ffffff;
     --footer-bg: #1a1a2e;
     --border-color: #ddd;
-    --section-bg: #f0f7ff;
+    --section-bg: #adaeb0;
+    
 }
 
 .dark-mode {
@@ -817,6 +818,7 @@ footer {
 .logo:hover .logo-image {
     transform: scale(1.05);
 }
+
 
 
 
