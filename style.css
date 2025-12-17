@@ -183,7 +183,7 @@ nav a.active::after {
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('LO.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('klk.jpg');
     background-size: cover;
     background-position: center;
     color: white;
@@ -817,3 +817,4 @@ footer {
 .logo:hover .logo-image {
     transform: scale(1.05);
 }
+
