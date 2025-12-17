@@ -805,9 +805,9 @@ footer {
 }
 /* Logo Image Styling */
 .logo-image {
-    width: 48px;
+    width: 60px;
     height: auto;
-    max-height: 48px;
+    max-height: 60px;
     object-fit: contain;
     margin-right: 10px;
     transition: transform 0.3s ease;
@@ -817,5 +817,6 @@ footer {
 .logo:hover .logo-image {
     transform: scale(1.05);
 }
+
 
 
