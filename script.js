@@ -111,7 +111,7 @@ window.addEventListener('resize', () => {
 const EMAILJS_CONFIG = {
     PUBLIC_KEY: 'STGvH3KwQ60RCn5Pg',
     SERVICE_ID: 'service_kgm8tfb',
-    TEMPLATE_ID: 'template_oo7eodn',
+    TEMPLATE_ID: 'template_1ik75la',
     TO_EMAIL: 'yoseflulseged56@gmail.com'
 };
 
@@ -163,4 +163,5 @@ document.addEventListener('DOMContentLoaded', function () {
     setActiveNavLink();
     updateThemeIcon();
 });
+
 
