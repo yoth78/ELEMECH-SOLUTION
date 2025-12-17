@@ -116,7 +116,7 @@ const EMAILJS_CONFIG = {
 };
 
 // Initialize EmailJS if configured
-if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'STGvH3KwQ60RCn5Pg') {
     emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
 }
 
@@ -229,5 +229,6 @@ document.addEventListener('DOMContentLoaded', function () {
     setActiveNavLink();
     updateThemeIcon();
 });
+
 
 
